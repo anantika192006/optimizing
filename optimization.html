@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Access Control Dashboard</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .hidden { display: none; }
+    .role-section { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>User Access Control Dashboard</h2>
+
+  <!-- Role Selection (Simulating Login Role) -->
+  <label for="userRole">Select User Role:</label>
+  <select id="userRole" onchange="updateAccess()">
+    <option value="">-- Select Role --</option>
+    <option value="admin">Admin</option>
+    <option value="manager">Manager</option>
+    <option value="user">User</option>
+  </select>
+
+  <!-- Admin Section -->
+  <div id="adminSection" class="role-section hidden">
+    <h3>Admin Controls</h3>
+    <ul>
+      <li>Create/Delete Users</li>
+      <li>Manage Roles</li>
+      <li>Access Logs</li>
+    </ul>
+  </div>
+
+  <!-- Manager Section -->
+  <div id="managerSection" class="role-section hidden">
+    <h3>Manager Controls</h3>
+    <ul>
+      <li>Create/Manage Groups</li>
+      <li>Assign Tasks</li>
+    </ul>
+  </div>
+
+  <!-- User Section -->
+  <div id="userSection" class="role-section hidden">
+    <h3>User Panel</h3>
+    <ul>
+      <li>View Tasks</li>
+      <li>Submit Work</li>
+    </ul>
+  </div>
+
+  <!-- Workflow Trigger -->
+  <div class="role-section">
+    <h3>Workflow Example</h3>
+    <button onclick="submitTask()">Submit Task</button>
+    <p id="workflowStatus"></p>
+  </div>
+
+  <script>
+    function updateAccess() {
+      const role = document.getElementById('userRole').value;
+      document.getElementById('adminSection').classList.add('hidden');
+      document.getElementById('managerSection').classList.add('hidden');
+      document.getElementById('userSection').classList.add('hidden');
+
+      if (role === 'admin') {
+        document.getElementById('adminSection').classList.remove('hidden');
+      }
+      if (role === 'manager') {
+        document.getElementById('managerSection').classList.remove('hidden');
+      }
+      if (role === 'user') {
+        document.getElementById('userSection').classList.remove('hidden');
+      }
+    }
+
+    function submitTask() {
+      const role = document.getElementById('userRole').value;
+      if (role === 'user') {
+        document.getElementById('workflowStatus').textContent = "Task submitted for manager review.";
+      } else if (role === 'manager') {
+        document.getElementById('workflowStatus').textContent = "Task approved and sent to admin.";
+      } else if (role === 'admin') {
+        document.getElementById('workflowStatus').textContent = "Final approval complete.";
+      } else {
+        document.getElementById('workflowStatus').textContent = "Please select a role.";
+      }
+    }
+  </script>
+
+</body>
+</html>
